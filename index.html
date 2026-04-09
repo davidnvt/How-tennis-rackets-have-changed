@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: How tennis rackets have changed | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header span {
+            font-weight: 700;
+            color: #1f5068;
+            font-size: 0.85rem;
+        }
+        .brand-header a {
+            color: #1f5068;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+
+        .instruction strong {
+            color: #1f5068;
+        }
+
+        .truefalse-group {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .truefalse-group:hover {
+            border-color: #d0dee9;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            margin-left: 8px;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #2c9c6e;
+        }
+
+        .notes-structure {
+            font-size: 0.8rem;
+            line-height: 1.65;
+        }
+        .notes-structure ul {
+            margin-left: 1.2rem;
+            list-style: none;
+        }
+        .notes-structure li {
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px;
+        }
+        /* Force inline behaviour: text and blank on same line */
+        .notes-structure li .blank-input {
+            display: inline-block;
+            width: 130px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .blank-input input {
+            width: 100%;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .blank-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44,156,110,0.2);
+        }
+        .blank-input input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel, .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (no highlights, no vocabulary table) -->
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <span>IELTS VĂN THẮNG - Academic Hub</span>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook"></i> facebook.com/nvtielts</a>
+        </div>
+        <h1><i class="fas fa-table-tennis"></i> How tennis rackets have changed</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 1-13</span>
+        </div>
+
+        <!-- Reading passage content (pure text, no highlights) -->
+        <p>In 2016, the British professional tennis player Andy Murray was ranked as the world’s number one. It was an incredible achievement by any standard – made even more remarkable by the fact that he did this during a period considered to be one of the strongest in the sport’s history, competing against the likes of Rafael Nadal, Roger Federer and Novak Djokovic, to name just a few. Yet five years previously, he had been regarded as a talented outsider who entered but never won the major tournaments.</p>
+        <p>Of the changes that account for this transformation, one was visible and widely publicised: in 2011, Murray invited former number one player Ivan Lendl onto his coaching team – a valuable addition that had a visible impact on the player’s playing style. Another change was so subtle as to pass more or less unnoticed. Like many players, Murray has long preferred a racket that consists of two types of string: one for the mains (verticals) and another for the crosses (horizontals). While he continued to use natural string in the crosses, in 2012 he switched to a synthetic string for the mains. A small change, perhaps, but its importance should not be underestimated.</p>
+        <p>The modification that Murray made is just one of a number of options available to players looking to tweak their rackets in order to improve their games. ‘Touring professionals have their rackets customised to their specific needs,’ says Colin Triplow, a UK-based professional racket stringer. ‘It’s a highly important part of performance maximisation.’ Consequently, the specific rackets used by the world’s elite are not actually readily available to the public; rather, each racket is individually made to suit the player who uses it. Take the US professional tennis players Mike and Bob Bryan, for example: ‘We’re very particular with our racket specifications,’ they say. ‘All our rackets are sent from our manufacturer to Tampa, Florida, where our frames go through a … thorough customisation process.’ They explain how they have adjusted not only racket length, but even experimented with different kinds of paint. The rackets they use now weigh more than the average model and also have a denser string pattern (i.e. more crosses and mains).</p>
+        <p>The primary reason for these modifications is simple: as the line between winning and losing becomes thinner and thinner, even these slight changes become more and more important. As a result, players and their teams are becoming increasingly creative with the modifications to their rackets as they look to maximise their competitive advantage.</p>
+        <p>Racket modifications mainly date back to the 1970s, when the amateur German tennis player Werner Fischer started playing with the so-called spaghetti-strung racket. It created a string bed that generated so much topspin that it was quickly banned by the International Tennis Federation. However, within a decade or two, racket modification became a regularity. Today it is, in many ways, an aspect of the game that is equal in significance to nutrition or training.</p>
+        <p>Modifications can be divided into two categories: those to the string bed and those to the racket frame. The former is far more common than the latter: the choice of the strings and the tension with which they are installed is something that nearly all professional players experiment with. They will continually change it depending on various factors including the court surface, climatic conditions, and game styles. Some will even change it depending on how they feel at the time.</p>
+        <p>At one time, all tennis rackets were strung with natural gut made from the outer layer of sheep or cow intestines. This all changed in the early 1990s with the development of synthetic strings that were cheaper and more durable. They are made from three materials: nylon (relatively durable and affordable), Kevlar (too stiff to be used alone) or co-polyester (polyester combined with additives that enhance its performance). Even so, many professional players continue to use a ‘hybrid set-up’, where a combination of both synthetic and natural strings are used.</p>
+        <p>Of the synthetics, co-polyester is by far the most widely used. It’s a perfect fit for the style of tennis now played, where players tend to battle it out from the back of the court rather than coming to the net. Studies indicate that the average spin from a co-polyester string is 25% greater than that from natural string or other synthetics. In a sense, the development of co-polyester strings has revolutionised the game.</p>
+        <p>However, many players go beyond these basic adjustments to the strings and make changes to the racket frame itself. For example, much of the serving power of US professional player Pete Sampras was attributed to the addition of four to five lead weights onto his rackets, and today many professionals have the weight adjusted during the manufacturing process.</p>
+        <p>Other changes to the frame involve the handle. Players have individual preferences for the shape of the handle and some will have the handle of one racket moulded onto the frame of a different racket. Other players make different changes. The professional Portuguese player Gonçalo Oliveira replaced the original grips of his rackets with something thinner because they had previously felt uncomfortable to hold.</p>
+        <p>Racket customisation and modification have pushed the standards of the game to greater levels that few could have anticipated in the days of natural strings and heavy, wooden frames, and it’s exciting to see what further developments there will be in the future.</p>
+    </div>
+
+    <!-- RIGHT: IELTS READING COMPREHENSION QUIZ -->
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ========= CORRECT ANSWERS ==========
+    const correctAnswers = {
+        q1: "NOT GIVEN",   // no expectation mentioned
+        q2: "FALSE",       // racket change was subtle, unnoticed
+        q3: "NOT GIVEN",   // not stated most top players take stringer on tour
+        q4: "FALSE",       // Bryan twins use rackets heavier than average
+        q5: "NOT GIVEN",   // not stated he designed it himself
+        q6: "TRUE",        // climatic conditions (weather) affect string adjustment
+        q7: "TRUE",        // serving power attributed to lead weights
+        q8: "paint",       // experimented with different kinds of paint
+        q9: "topspin",     // spaghetti-strung created too much topspin
+        q10: "training",   // equal in significance to nutrition or training
+        q11: "intestines", // natural gut made from outer layer of intestines
+        q12: "weights",    // addition of lead weights
+        q13: "grips"       // replaced original grips
+    };
+
+    let userAnswers = {
+        q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"",
+        q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+    };
+    let submitted = false;
+
+    function normalizeAnswer(str) {
+        if (!str) return "";
+        return str.trim().toLowerCase();
+    }
+
+    function isNoteCorrect(qId, userVal) {
+        if (!userVal) return false;
+        const normalized = normalizeAnswer(userVal);
+        const correct = correctAnswers[qId].toLowerCase();
+        return normalized === correct;
+    }
+
+    function isTFCorrect(qId, userVal) {
+        return userVal === correctAnswers[qId];
+    }
+
+    function getExplanation(qNumber, qId, userVal) {
+        const explanations = {
+            1: "Paragraph 1: Murray was seen as a 'talented outsider' five years before 2016, but there is no mention of people expecting him to become world number one. → NOT GIVEN",
+            2: "Paragraph 2: The racket change was 'so subtle as to pass more or less unnoticed.' Therefore it did NOT attract a lot of attention. → FALSE",
+            3: "The passage mentions a professional racket stringer (Colin Triplow) but does not state that most top players take one on tour. → NOT GIVEN",
+            4: "Paragraph 3: Mike and Bob Bryan's rackets 'weigh more than the average model' → they are heavier, not lighter. → FALSE",
+            5: "Paragraph 5: Werner Fischer 'started playing with the so-called spaghetti-strung racket' but there is no information about who designed it. → NOT GIVEN",
+            6: "Paragraph 6: Players change string tension depending on 'climatic conditions' (weather). → TRUE",
+            7: "Paragraph 9: Pete Sampras's serving power 'was attributed to the addition of four to five lead weights' → TRUE",
+            8: "Paragraph 3: The Bryan brothers experimented with different kinds of 'paint' on their racket frames. → paint",
+            9: "Paragraph 5: The spaghetti-strung racket created so much 'topspin' that it was banned. → topspin",
+            10: "Paragraph 5: Racket modification is 'equal in significance to nutrition or training.' → training",
+            11: "Paragraph 7: Natural strings were made from 'the outer layer of sheep or cow intestines' → one word: intestines.",
+            12: "Paragraph 9: Pete Sampras added 'lead weights' → metal 'weights' placed into frames. → weights",
+            13: "Paragraph 10: Gonçalo Oliveira replaced the original 'grips' on his racket handles. → grips"
+        };
+        let correctAns = correctAnswers[qId];
+        if (qNumber >= 1 && qNumber <= 7) {
+            return `${explanations[qNumber]}<br><strong>Your answer:</strong> ${userVal || '(not selected)'} | <strong>Correct answer:</strong> ${correctAns}`;
+        } else {
+            return `${explanations[qNumber]}<br><strong>Your answer:</strong> "${userVal || '(blank)'}" | <strong>Correct answer:</strong> ${correctAns}`;
+        }
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // True/False/Not Given (Questions 1-7)
+        const tfStatements = {
+            1: "People had expected Andy Murray to become the world’s top tennis player for at least five years before 2016.",
+            2: "The change that Andy Murray made to his rackets attracted a lot of attention.",
+            3: "Most of the world’s top players take a professional racket stringer on tour with them.",
+            4: "Mike and Bob Bryan use rackets that are light in comparison to the majority of rackets.",
+            5: "Werner Fischer played with a spaghetti-strung racket that he designed himself.",
+            6: "The weather can affect how professional players adjust the strings on their rackets.",
+            7: "It was believed that the change Pete Sampras made to his rackets contributed to his strong serve."
+        };
+
+        let tfHtml = `<div class="quiz-card">
+            <div class="section-title">📌 Questions 1–7</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in Reading Passage 1?<br><br>
+                In boxes <strong>1-7</strong> on your answer sheet, write<br><br>
+                <strong>TRUE</strong> &nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the information<br>
+                <strong>FALSE</strong> &nbsp;&nbsp;&nbsp; if the statement contradicts the information<br>
+                <strong>NOT GIVEN</strong> &nbsp; if there is no information on this
+            </div>`;
+
+        for (let i = 1; i <= 7; i++) {
+            const qid = `q${i}`;
+            tfHtml += `<div class="truefalse-group" id="group-${i}">
+                <div class="tf-question"><strong>${i}.</strong> ${tfStatements[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${userAnswers[qid] === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${userAnswers[qid] === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${userAnswers[qid] === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+        }
+        tfHtml += `</div>`;
+
+        // Notes completion (Questions 8-13) – blanks placed inline with sentence text
+        let notesHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 8–13</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the notes below.<br>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br><br>
+                Write your answers in boxes <strong>8-13</strong> on your answer sheet.
+            </div>
+            <div class="notes-structure">
+                <ul>
+                    <li>8. Mike and Bob Bryan made changes to the types of <span class="blank-input"><input type="text" id="inp-8" placeholder="8" ${submitted ? 'disabled' : ''} value="${userAnswers.q8}"></span> used on their racket frames.</li>
+                    <li>9. Players were not allowed to use the spaghetti-strung racket because of the amount of <span class="blank-input"><input type="text" id="inp-9" placeholder="9" ${submitted ? 'disabled' : ''} value="${userAnswers.q9}"></span> it created.</li>
+                    <li>10. Changes to rackets can be regarded as being as important as players’ diets or the <span class="blank-input"><input type="text" id="inp-10" placeholder="10" ${submitted ? 'disabled' : ''} value="${userAnswers.q10}"></span> they do.</li>
+                    <li>11. All rackets used to have natural strings made from the <span class="blank-input"><input type="text" id="inp-11" placeholder="11" ${submitted ? 'disabled' : ''} value="${userAnswers.q11}"></span> of animals.</li>
+                    <li>12. Pete Sampras had metal <span class="blank-input"><input type="text" id="inp-12" placeholder="12" ${submitted ? 'disabled' : ''} value="${userAnswers.q12}"></span> put into the frames of his rackets.</li>
+                    <li>13. Gongalo Oliveira changed the <span class="blank-input"><input type="text" id="inp-13" placeholder="13" ${submitted ? 'disabled' : ''} value="${userAnswers.q13}"></span> on his racket handles.</li>
+                </ul>
+            </div>
+            <div id="exp-notes" class="explanation-box"></div>
+        </div>`;
+
+        container.innerHTML = tfHtml + notesHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+
+        if (!submitted) {
+            // Bind note inputs (8-13)
+            for (let i = 8; i <= 13; i++) {
+                const inp = document.getElementById(`inp-${i}`);
+                if (inp) {
+                    inp.addEventListener('input', (e) => {
+                        userAnswers[`q${i}`] = e.target.value.trim();
+                    });
+                }
+            }
+            // Bind TF radio buttons (1-7)
+            for (let i = 1; i <= 7; i++) {
+                const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                radios.forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz(); // show results if already submitted
+        }
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let score = 0;
+
+        // Score TF (1-7)
+        for (let i = 1; i <= 7; i++) {
+            const qid = `q${i}`;
+            if (isTFCorrect(qid, userAnswers[qid])) score++;
+        }
+        // Score Notes (8-13)
+        for (let i = 8; i <= 13; i++) {
+            const qid = `q${i}`;
+            if (isNoteCorrect(qid, userAnswers[qid])) score++;
+        }
+
+        // Show explanations for TF (1-7)
+        for (let i = 1; i <= 7; i++) {
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                const userVal = userAnswers[`q${i}`] || "not selected";
+                expDiv.innerHTML = `<strong>${userAnswers[`q${i}`] === correctAnswers[`q${i}`] ? '✅ Correct' : '❌ Incorrect'}</strong><br>${getExplanation(i, `q${i}`, userVal)}`;
+                expDiv.classList.add('show');
+            }
+        }
+
+        // Show explanations for notes (8-13)
+        let notesExpl = `<strong>📝 Notes (8–13) results:</strong><br>`;
+        for (let i = 8; i <= 13; i++) {
+            const qid = `q${i}`;
+            const userVal = userAnswers[qid] || "(blank)";
+            const correctAns = correctAnswers[qid];
+            const isCorrect = isNoteCorrect(qid, userAnswers[qid]);
+            notesExpl += `<div><strong>${i}.</strong> Your answer: "${userVal}" → ${isCorrect ? '✓ Correct' : '✗ Incorrect'} (Correct answer: ${correctAns})</div>`;
+            notesExpl += `<div class="word-detail">💡 ${getExplanation(i, qid, userVal)}</div>`;
+        }
+        const notesExpDiv = document.getElementById('exp-notes');
+        if (notesExpDiv) {
+            notesExpDiv.innerHTML = notesExpl;
+            notesExpDiv.classList.add('show');
+        }
+
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        // Disable all inputs and submit, keep reset button active
+        document.querySelectorAll('input, button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+
+    function resetAll() {
+        submitted = false;
+        userAnswers = {
+            q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"",
+            q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
